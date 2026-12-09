@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>{{ titulo }}</title></head>
+<body><h1>{{ titulo }}</h1>{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Guardar</button></form>
+<p><a href="{% url 'listar' %}">Volver al listado</a></p></body></html>

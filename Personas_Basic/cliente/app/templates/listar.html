@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Personas</title></head>
+<body>
+<h1>Listado de personas - Basic Authentication</h1>
+<p>Cliente Django: los datos vienen del servicio REST, no de una base de datos local.</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<p><a href="{% url 'crear' %}">Ingresar persona</a></p>
+<table border="1" cellpadding="6">
+<thead><tr><th>RUT</th><th>Nombre</th><th>Dirección</th><th>Teléfono</th><th>Correo</th><th>Nacimiento</th><th>Acciones</th></tr></thead>
+<tbody>{% for per in personas %}
+<tr><td>{{ per.rut }}</td><td>{{ per.nombre }}</td><td>{{ per.direccion }}</td><td>{{ per.telefono }}</td><td>{{ per.correo_electronico }}</td><td>{{ per.fecha_nacimiento }}</td>
+<td><a href="{% url 'editar' per.rut %}">Actualizar</a>
+<form action="{% url 'eliminar' per.rut %}" method="post" style="display:inline" onsubmit="return confirm('¿Eliminar esta persona?')">{% csrf_token %}<button>Eliminar</button></form></td></tr>
+{% empty %}<tr><td colspan="7">No hay personas para mostrar.</td></tr>{% endfor %}</tbody>
+</table></body></html>
